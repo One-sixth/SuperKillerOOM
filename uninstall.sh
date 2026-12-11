@@ -13,6 +13,9 @@ if [ "$(id -u)" -ne 0 ]; then
     exit 1
 fi
 
+echo "== 取消开机自动加载 =="
+rm -f /etc/modules-load.d/superkiller-oom.conf /etc/modprobe.d/superkiller-oom.conf
+
 echo "== 卸载模块 =="
 modprobe -r superkiller_oom 2>/dev/null || true
 modprobe -r dstate_stuck 2>/dev/null || true

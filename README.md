@@ -45,6 +45,7 @@ kthread 始终每 200ms 采样，在 `task_lock` 下读 `p->mm` 并用 `get_mm_r
 | `dkms.conf` | DKMS 配置：两个模块，`/updates/superkiller-oom`，AUTOINSTALL |
 | `tools/install_dkms.sh` / `tools/uninstall_dkms.sh` | 生产机 DKMS 注册/编译/安装与移除 |
 | `install.sh` / `uninstall.sh` | Debian / Ubuntu 一键安装并启动 / 一键卸载（DKMS） |
+| `config/modules-load.d/` / `config/modprobe.d/` | 开机自动加载配置与模块启动参数 |
 | `tests/` | WSL 专项花式 OOM 测试集（`run_all.sh` 一键跑完） |
 | `LICENSE` / `CHANGELOG.md` | MIT 许可证说明与 0.1 版本变更记录 |
 | `tools/hog.c` | 用户态吃内存程序（可控速率/上限） |
@@ -78,6 +79,8 @@ sh tools/verify.sh
 ```
 
 压测前必须在 Windows 侧 `.wslconfig` 设 `memory=2048MB` 并 `wsl --shutdown`，测完恢复。详见安装配置指导。
+
+**开机自动加载**（Debian/Ubuntu 一键安装时自动部署）：`install.sh` 会把 `config/modules-load.d/superkiller-oom.conf` 装到 `/etc/modules-load.d/`，把 `config/modprobe.d/superkiller-oom.conf` 装到 `/etc/modprobe.d/`，由 `systemd-modules-load.service` 在开机早期加载模块并应用参数。`uninstall.sh` 会清理这两个文件。`dkms.conf` 的 `AUTOINSTALL=yes` 只负责内核升级后重编译，不等于开机加载。
 
 ## 模块参数
 

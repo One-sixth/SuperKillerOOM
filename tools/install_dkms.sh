@@ -31,4 +31,11 @@ echo "DKMS 源码目录：$DST（内核 $KVER）"
 dkms add -m "$NAME" -v "$VER" || true
 dkms build -m "$NAME" -v "$VER" -k "$KVER"
 dkms install -m "$NAME" -v "$VER" -k "$KVER" --force
-echo "完成。加载：sudo modprobe superkiller_oom"
+depmod -a "$KVER"
+
+echo "== 配置开机自动加载 =="
+install -D -m 644 "$PROJ/config/modules-load.d/superkiller-oom.conf" \
+    /etc/modules-load.d/superkiller-oom.conf
+install -D -m 644 "$PROJ/config/modprobe.d/superkiller-oom.conf" \
+    /etc/modprobe.d/superkiller-oom.conf
+echo "完成。下次启动自动加载；当前可手动：sudo modprobe superkiller_oom"

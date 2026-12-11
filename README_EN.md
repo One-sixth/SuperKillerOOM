@@ -43,6 +43,7 @@ The kthread samples every 200 ms. Under `task_lock` it reads `p->mm` and calls `
 | `dkms.conf` | DKMS config: both modules, `/updates/superkiller-oom`, AUTOINSTALL |
 | `tools/install_dkms.sh` / `tools/uninstall_dkms.sh` | DKMS register/build/install and removal on production hosts |
 | `install.sh` / `uninstall.sh` | One-click Debian/Ubuntu install+start and uninstall (via DKMS) |
+| `config/modules-load.d/` / `config/modprobe.d/` | Boot-time autoload config and module options |
 | `tests/` | WSL-focused OOM test suite (`run_all.sh` runs all) |
 | `LICENSE` / `CHANGELOG.md` | MIT license note and 0.1 changelog |
 | `tools/hog.c` | Userspace memory hog (configurable rate and cap) |
@@ -83,6 +84,8 @@ On Debian/Ubuntu hosts with full kernel headers, use the one-click scripts inste
 sudo sh install.sh
 sudo sh uninstall.sh
 ```
+
+**Boot autoload**: `install.sh` installs `config/modules-load.d/superkiller-oom.conf` into `/etc/modules-load.d/` and `config/modprobe.d/superkiller-oom.conf` into `/etc/modprobe.d/`. `systemd-modules-load.service` then loads the module early at boot with those options; `uninstall.sh` removes both files. Note that `AUTOINSTALL=yes` in `dkms.conf` only rebuilds after a kernel upgrade — it does not load the module at boot.
 
 ## Module parameters
 

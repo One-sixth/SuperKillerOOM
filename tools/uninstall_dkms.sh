@@ -13,6 +13,7 @@ if [ "$(id -u)" -ne 0 ]; then
     exit 1
 fi
 
+rm -f /etc/modules-load.d/superkiller-oom.conf /etc/modprobe.d/superkiller-oom.conf
 modprobe -r superkiller_oom 2>/dev/null || true
 modprobe -r dstate_stuck 2>/dev/null || true
 dkms remove -m "$NAME" -v "$VER" -k "$KVER" --all || true

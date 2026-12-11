@@ -41,6 +41,12 @@ dkms build -m "$NAME" -v "$VER" -k "$KVER"
 dkms install -m "$NAME" -v "$VER" -k "$KVER" --force
 depmod -a "$KVER"
 
+echo "== 配置开机自动加载 =="
+install -D -m 644 "$PROJ/config/modules-load.d/superkiller-oom.conf" \
+    /etc/modules-load.d/superkiller-oom.conf
+install -D -m 644 "$PROJ/config/modprobe.d/superkiller-oom.conf" \
+    /etc/modprobe.d/superkiller-oom.conf
+
 echo "== 启动模块 =="
 modprobe -r superkiller_oom 2>/dev/null || true
 # shellcheck disable=SC2086
