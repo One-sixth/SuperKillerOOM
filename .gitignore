@@ -1,0 +1,21 @@
+# 构建产物
+build/
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+Module.symvers
+modules.order
+.tmp_file
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+*.swp
+.DS_Store
+__pycache__/
+*.pyc
+
+# 临时日志
+*.log
